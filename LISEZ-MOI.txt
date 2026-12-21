@@ -1,0 +1,9 @@
+FRESH MARSH 59 GAME STUDIO
+1. Ouvre index.html pour voir le site.
+2. Dans GDevelop, exporte ton jeu en HTML5 vers un dossier local.
+3. Copie TOUS les fichiers exportés dans games/dead-cat/ (index.html du jeu inclus).
+4. Dans games.js, remplace play:'' du jeu par play:'games/dead-cat/index.html'.
+5. Pour une bande-annonce, copie le MP4 dans le dossier du site et indique trailer:'trailer.mp4'. Pour Windows, ajoute le ZIP et indique download:'dead-cat.zip'. Pour une miniature, indique cover:'image.png'. Pour itch.io, renseigne itch avec ton vrai lien. SUPPORT_URL peut contenir ton lien de dons.
+6. Pour ajouter un jeu, copie une entrée dans GAMES et modifie ses champs.
+7. Héberge le dossier complet sur un hébergeur statique (par exemple GitHub Pages ou Netlify). Certains jeux HTML5 nécessitent un serveur HTTP et ne fonctionnent pas en ouvrant simplement les fichiers locaux. Le site lui-même peut être prévisualisé localement.
+Les jeux, vidéos, liens de paiement et logo officiel ne sont pas inclus. Les illustrations sont des pictogrammes provisoires. Aucun paiement n'est traité par le site.

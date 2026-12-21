@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresh Marsh 59 — Game Studio</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #080b09;
+        color: #e8eee8;
+        font: 16px/1.6 monospace
+    }
+
+    a {
+        color: inherit
+    }
+
+    header,
+    main,
+    footer {
+        max-width: 1100px;
+        margin: auto;
+        padding: 24px
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #304a35
+    }
+
+
+    nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #a6c4a8;
+    }
+
+    .brand img {
+        width: 400px;
+        height: auto;
+        image-rendering: pixelated;
+        display: block;
+    }
+
+    .hero {
+        padding: 65px 0 48px;
+        border-bottom: 1px solid #304a35
+    }
+
+    .tag {
+        color: #8cff75;
+        letter-spacing: 3px;
+        font-size: 12px
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 8vw, 85px);
+        line-height: 1;
+        letter-spacing: -4px;
+        margin: 20px 0
+    }
+
+    .hero h1 span {
+        color: #8cff75
+    }
+
+    .hero p {
+        max-width: 600px;
+        color: #a6b4a7
+    }
+
+    h2 {
+        font-size: 25px;
+        letter-spacing: 2px
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px
+    }
+
+    .card {
+        border: 2px solid #34463a;
+        background: #101611;
+        padding: 18px
+    }
+
+    .art {
+        aspect-ratio: 16 / 9;
+        background: #000;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .art svg {
+        width: 140px;
+        image-rendering: pixelated
+    }
+
+    .art .label {
+        position: absolute;
+        bottom: 8px;
+        left: 12px;
+        color: #aaa;
+        font-size: 11px
+    }
+
+    .red {
+        color: #ff4848
+    }
+
+    .card p {
+        color: #b4bdb4;
+        min-height: 75px
+    }
+
+    .buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+    }
+
+    button,
+    .btn {
+        font: bold 14px monospace;
+        border: 2px solid #8cff75;
+        background: #8cff75;
+        color: #071008;
+        padding: 12px 16px;
+        cursor: pointer;
+        text-decoration: none
+    }
+
+    .secondary {
+        background: transparent;
+        color: #8cff75
+    }
+
+    button:disabled {
+        opacity: .45;
+        cursor: default
+    }
+
+    .section {
+        padding: 30px 0
+    }
+
+    footer {
+        border-top: 1px solid #304a35;
+        color: #a6b4a7;
+        font-size: 13px
+    }
+
+    dialog {
+        background: #101611;
+        color: white;
+        border: 2px solid #8cff75;
+        width: min(1000px, 96vw);
+        padding: 16px
+    }
+
+    dialog::backdrop {
+        background: #000d
+    }
+
+    iframe {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: 0;
+        background: black
+    }
+
+    .toolbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px
+    }
+
+    #message {
+        color: #8cff75
+    }
+
+    video {
+        width: 100%;
+        max-height: 500px
+    }
+
+    @media(max-width:600px) {
+        header {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .hero {
+            padding: 35px 0
+        }
+
+        .hero h1 {
+            letter-spacing: -2px
+        }
+    }
+
+    .news-card {
+        border: 2px solid #34463a;
+        background: #101611;
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .news-date {
+        color: #8cff75;
+        font-size: 12px;
+    }
+
+
+    .news-card p {
+        color: #b4bdb4;
+    }
+
+    .game-info {
+        font-size: 12px;
+        color: #999;
+        margin-top: 10px;
+        text-align: center;
+    }
+</style>
+<header>
+
+
+    <div class="brand">
+        <img src="images/logo.png" alt="Fresh Marsh 59 Game Studio">
+    </div>
+
+    <nav>
+        <a href="#jeux">JEUX</a>
+        <a href="#studio">STUDIO</a>
+        <a href="#soutien">SOUTIEN</a>
+        <a href="#news" id="navNews">ACTUALITÉS</a>
+
+        <button onclick="changeLanguage('fr')">FR</button>
+        <button onclick="changeLanguage('en')">EN</button>
+    </nav>
+</header>
+<main>
+    <section class="hero">
+        <div class="tag">◆ INDIE GAME STUDIO / NORD, FRANCE</div>
+        <h1>FRESH<br>MARSH <span>59</span></h1>
+        <p>Des jeux indépendants. Des mondes étranges. Une âme rétro.</p><a class="btn" href="#jeux">▶ EXPLORER LES
+            JEUX</a>
+    </section>
+    <section class="section" id="jeux">
+        <h2>01 / LES JEUX</h2>
+        <div class="grid" id="catalogue"></div>
+    </section>
+    <section class="section" id="news">
+        <h2 id="newsTitle">ACTUALITÉS</h2>
+        <div id="catalogueNews"></div>
+    </section>
+    <section class="section" id="studio">
+        <h2>02 / LE STUDIO</h2>
+        <p>Fresh Marsh 59 Game Studio crée des jeux indépendants inspirés des consoles rétro, avec des univers
+            insolites
+            et des mécaniques originales.</p>
+    </section>
+    <section class="section" id="soutien">
+        <h2>03 / SOUTENIR LE STUDIO</h2>
+        <p>Jouez, partagez vos impressions et soutenez les prochaines créations.</p>
+        <div id="support"></div>
+    </section>
+</main>
+<footer>FRESH MARSH 59 GAME STUDIO — <span id="year"></span> / MADE WITH GDEVELOP</footer>
+<dialog id="player">
+    <div class="toolbar"><strong id="gameTitle"></strong><button id="close">FERMER ×</button></div>
+    <div id="screen"></div>
+    <p id="message"></p>
+</dialog>
+<script src="games.js"></script>
+<script src="news.js"></script>
+<script>
+
+    let language = localStorage.getItem('language') || 'fr';
+
+    const translations = {
+        fr: {
+            games: 'JEUX',
+            studio: 'STUDIO',
+            support: 'SOUTIEN',
+            gamesTitle: '01 / LES JEUX',
+            studioTitle: '02 / LE STUDIO',
+            supportTitle: '03 / SOUTENIR LE STUDIO',
+            slogan: 'Des jeux indépendants. Des mondes étranges. Une âme rétro.',
+            explore: '▶ EXPLORER LES JEUX',
+            studioText: 'Fresh Marsh 59 Game Studio crée des jeux indépendants inspirés des consoles rétro, avec des univers insolites et des mécaniques originales.',
+            supportText: 'Jouez, partagez vos impressions et soutenez les prochaines créations.',
+            play: '▶ JOUER',
+            soon: 'BIENTÔT',
+            trailer: 'BANDE-ANNONCE',
+            close: 'FERMER ×',
+            donate: 'FAIRE UN DON',
+            supportSoon: 'Lien de soutien à venir.',
+            message: 'Utilisez les commandes du jeu. Fermez cette fenêtre pour revenir au catalogue.'
+        },
+
+        en: {
+            games: 'GAMES',
+            studio: 'STUDIO',
+            support: 'SUPPORT',
+            gamesTitle: '01 / GAMES',
+            studioTitle: '02 / THE STUDIO',
+            supportTitle: '03 / SUPPORT THE STUDIO',
+            slogan: 'Independent games. Strange worlds. A retro soul.',
+            explore: '▶ EXPLORE GAMES',
+            studioText: 'Fresh Marsh 59 Game Studio creates independent games inspired by retro consoles, with unusual worlds and original mechanics.',
+            supportText: 'Play, share your feedback and support our upcoming creations.',
+            play: '▶ PLAY',
+            soon: 'COMING SOON',
+            trailer: 'TRAILER',
+            close: 'CLOSE ×',
+            donate: 'DONATE',
+            supportSoon: 'Support link coming soon.',
+            message: 'Use the game controls. Close this window to return to the catalogue.'
+        }
+    };
+
+    const cat = '';
+    const other = '';
+
+    function el(tag, txt, cls) {
+        let n = document.createElement(tag);
+        n.textContent = txt;
+
+        if (cls) n.className = cls;
+
+        return n;
+    }
+
+    function link(label, url) {
+        let a = el('a', label, 'btn secondary');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+    }
+
+    const player = document.querySelector('#player');
+    const screen = document.querySelector('#screen');
+
+    function openGame(g, video = false) {
+
+        document.querySelector('#gameTitle').textContent = g.title;
+
+        screen.replaceChildren();
+
+        document.querySelector('#message').textContent =
+            video ? '' : translations[language].message;
+
+        let n = document.createElement(video ? 'video' : 'iframe');
+
+        n.src = video ? g.trailer : g.play;
+
+        if (video) {
+            n.controls = true;
+        } else {
+            n.title = g.title;
+            n.allow = 'fullscreen; autoplay';
+            n.allowFullscreen = true;
+        }
+
+        screen.append(n);
+        player.showModal();
+    }
+
+    document.querySelector('#close').onclick = () => player.close();
+
+    player.onclose = () => screen.replaceChildren();
+
+    function renderGames() {
+        const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        const t = translations[language];
+
+        document.querySelector('#catalogue').replaceChildren();
+
+        for (const g of GAMES) {
+
+            let c = el('article', '', 'card');
+            let art = el('div', '', 'art');
+
+            if (g.cover) {
+
+                let im = document.createElement('img');
+
+                im.src = g.cover;
+                im.style = 'width:100%;height:100%;object-fit:contain;';
+
+                art.append(im);
+
+            } else {
+
+                art.innerHTML = g.id === 'dead-cat' ? cat : other;
+
+            }
+
+            let genre = language === 'en'
+                ? (g.genreEN || g.genre)
+                : g.genre;
+
+            let description = language === 'en'
+                ? (g.descriptionEN || g.description)
+                : (g.descriptionFR || g.description);
+
+            art.append(el('span', genre, 'label'));
+
+            c.append(
+                art,
+                el('h2', g.title, g.id === 'dead-cat' ? 'red' : ''),
+                el('p', description)
+            );
+
+            let b = el('div', '', 'buttons');
+
+            let p = el('button', g.play ? t.play : t.soon);
+
+            p.disabled = !g.play || mobile;
+
+            if (mobile) {
+                p.textContent = language === 'fr'
+                    ? 'ORDINATEUR REQUIS'
+                    : 'PC REQUIRED';
+            }
+
+            p.onclick = () => window.open(g.play, '_blank', 'noopener');
+
+            b.append(p);
+
+
+            if (g.download && !mobile) {
+                b.append(link(
+                    language === 'fr' ? 'TÉLÉCHARGER' : 'DOWNLOAD',
+                    g.download
+                ));
+            }
+
+            if (g.trailer) {
+
+                let trailer = el('button', t.trailer, 'secondary');
+
+                trailer.onclick = () => openGame(g, true);
+
+                b.append(trailer);
+            }
+
+            if (g.itch) {
+                b.append(link('ITCH.IO', g.itch));
+            }
+
+            c.append(b);
+
+            let info = el('p', language === 'fr'
+                ? 'Gratuit |  Web | v1.02'
+                : 'Free to play |  Web | v1.02',
+                'game-info');
+
+            c.append(info);
+
+
+            document.querySelector('#catalogue').append(c);
+        }
+    }
+    function renderNews() {
+
+        const catalogue = document.getElementById('catalogueNews');
+
+        catalogue.innerHTML = '';
+
+        NEWS.forEach(n => {
+
+            const card = document.createElement('article');
+
+            card.className = 'news-card';
+
+            card.innerHTML = `
+            <span class="news-date">${n.date}</span>
+            <h3>${language === 'fr' ? n.titleFR : n.titleEN}</h3>
+            <p>${language === 'fr' ? n.textFR : n.textEN}</p>
+        `;
+
+            catalogue.appendChild(card);
+        });
+    }
+
+    function changeLanguage(lang) {
+        localStorage.setItem('language', lang);
+
+        language = lang;
+
+        const t = translations[language];
+
+        document.documentElement.lang = lang;
+
+        document.querySelector('nav a[href="#jeux"]').textContent = t.games;
+        document.querySelector('nav a[href="#studio"]').textContent = t.studio;
+        document.querySelector('nav a[href="#soutien"]').textContent = t.support;
+
+        document.querySelector('#jeux h2').textContent = t.gamesTitle;
+        document.querySelector('#studio h2').textContent = t.studioTitle;
+        document.querySelector('#soutien h2').textContent = t.supportTitle;
+
+        document.querySelector('.hero p').textContent = t.slogan;
+        document.querySelector('.hero .btn').textContent = t.explore;
+
+        document.querySelector('#studio p').textContent = t.studioText;
+        document.querySelector('#soutien p').textContent = t.supportText;
+
+        document.querySelector('#close').textContent = t.close;
+
+        const support = document.querySelector('#support');
+
+        support.replaceChildren();
+
+        if (SUPPORT_URL) {
+            support.append(link(t.donate, SUPPORT_URL));
+        } else {
+            support.append(el('p', t.supportSoon));
+        }
+
+        renderGames();
+
+        document.getElementById('navNews').textContent =
+            language === 'fr' ? 'ACTUALITÉS' : 'NEWS';
+
+        document.getElementById('newsTitle').textContent =
+            language === 'fr' ? 'ACTUALITÉS' : 'NEWS';
+
+        renderNews();
+        const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    document.querySelector('#year').textContent =
+        new Date().getFullYear();
+
+    changeLanguage(language);
+
+</script>
+
+</html>
